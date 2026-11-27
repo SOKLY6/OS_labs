@@ -2,10 +2,16 @@
 #include <math.h>
 
 float SinIntegral(float A, float B, float e) {
-    if (!isfinite(A) || !isfinite(B) || !isfinite(e) || A >= B || e <= 0 ||
-        (double)e > (double)B - (double)A)
+    if (!isfinite(A) || !isfinite(B) || !isfinite(e) || A == B || e <= 0 ||
+        (double)e > fabs((double)B - (double)A))
         return NAN;
 
+    const int reversed = B < A;
+    if (reversed) {
+        float temporary = A;
+        A = B;
+        B = temporary;
+    }
     double sum = 0;
 
     for (double x = A; x < B; ) {
@@ -17,7 +23,7 @@ float SinIntegral(float A, float B, float e) {
         x = next;
     }
 
-    return (float)sum;
+    return (float)(reversed ? -sum : sum);
 }
 
 int GCF(int A, int B) {

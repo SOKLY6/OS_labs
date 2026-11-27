@@ -1,0 +1,32 @@
+test_actual_compute_async (__main__.Integration.test_actual_compute_async) ... create id=10 parent=-1 pid=496
+create id=20 parent=-1 pid=501
+ok
+test_async_stop_resume (__main__.Integration.test_async_stop_resume) ... create id=10 parent=-1 pid=508
+create id=20 parent=-1 pid=513
+ok
+test_commands_and_search_edges (__main__.Integration.test_commands_and_search_edges) ... create id=10 parent=-1 pid=520
+ok
+test_eof_incomplete_and_signal_cleanup (__main__.Integration.test_eof_incomplete_and_signal_cleanup) ... create id=10 parent=-1 pid=528
+ok
+test_insert_remove_and_recreate (__main__.Integration.test_insert_remove_and_recreate) ... create id=10 parent=-1 pid=536
+create id=30 parent=10 pid=541
+create id=20 parent=10 pid=544
+create id=10 parent=30 pid=549
+ok
+test_kill_during_request (__main__.Integration.test_kill_during_request) ... create id=10 parent=-1 pid=556
+ok
+test_kill_internal_parent_survives (__main__.Integration.test_kill_internal_parent_survives) ... create id=10 parent=-1 pid=563
+create id=20 parent=10 pid=568
+create id=30 parent=20 pid=571
+create id=40 parent=-1 pid=574
+ok
+test_maximum_length (__main__.Integration.test_maximum_length) ... skipped 'use --large to test the 10^8 boundary'
+test_random_search_oracle (__main__.Integration.test_random_search_oracle) ... create id=0 parent=-1 pid=582
+ok
+test_sigterm_with_stopped_child (__main__.Integration.test_sigterm_with_stopped_child) ... create id=10 parent=-1 pid=590
+ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 8.248s
+
+OK (skipped=1)

@@ -1,0 +1,2 @@
+spawn: PASS — Error: posix_spawn: Resource temporarily unavailable
+socket: PASS — Error: zmq_socket: Cannot allocate memory

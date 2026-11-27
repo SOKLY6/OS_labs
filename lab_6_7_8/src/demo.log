@@ -1,0 +1,38 @@
+> create 10 -1
+Ok: 349
+> create 20 10
+Ok: 354
+> create 30 20
+Ok: 357
+> create 40 -1
+Ok: 360
+> exec 30
+> abracadabra
+> abra
+Ok:30: 0;7
+> exec 40
+> aaaa
+> aa
+Ok:40: 0;1;2
+> pingall
+Ok: -1
+> kill -9 354  # из другого процесса
+> pingall
+Ok: 20;30
+> exec 10
+> abc
+> b
+Ok:10: 1
+> exec 30
+> abc
+> b
+Error:30: Node is unavailable
+> remove 40
+Ok
+
+Diagnostics (stderr):
+controller pid=348 variant=10
+worker pid=349 endpoint=ipc:///tmp/oslab-8uHT5p/n1
+worker pid=354 endpoint=ipc:///tmp/oslab-8uHT5p/n2
+worker pid=357 endpoint=ipc:///tmp/oslab-8uHT5p/n3
+worker pid=360 endpoint=ipc:///tmp/oslab-8uHT5p/n4

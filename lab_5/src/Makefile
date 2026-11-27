@@ -1,4 +1,4 @@
-.PHONY: all clean strace_lab1_pr2 strace_lab_current2 strace_lab1_pr1 strace_lab_current1
+.PHONY: all clean test strace_lab1_pr2 strace_lab_current2 strace_lab1_pr1 strace_lab_current1
 
 all: lib1.so lib2.so program1 program2
 
@@ -31,4 +31,11 @@ strace_lab_current1: all
 		-o lab5_program1.log ./program1
 
 clean:
-	rm -f lib1.so lib2.so program1 program2
+	rm -f lib1.so lib2.so program1 program2 test_integral1 test_integral2
+
+test: all
+	gcc -std=c11 -Wall -Wextra -Werror -DMIDPOINT -I. ../tests/integral.c -L. -l1 -Wl,-rpath,. -lm -o test_integral1
+	gcc -std=c11 -Wall -Wextra -Werror -I. ../tests/integral.c -L. -l2 -Wl,-rpath,. -lm -o test_integral2
+	./test_integral1
+	./test_integral2
+	python3 ../tests/cli.py

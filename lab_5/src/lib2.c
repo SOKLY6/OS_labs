@@ -2,7 +2,8 @@
 #include <math.h>
 
 float SinIntegral(float A, float B, float e) {
-    if (!isfinite(A) || !isfinite(B) || !isfinite(e) || A > B || e <= 0)
+    if (!isfinite(A) || !isfinite(B) || !isfinite(e) || A >= B || e <= 0 ||
+        (double)e > (double)B - (double)A)
         return NAN;
 
     double sum = 0;

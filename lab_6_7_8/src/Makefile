@@ -8,12 +8,6 @@ all: controller
 controller: $(SOURCES) common.h search.h
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(SOURCES) $(LDFLAGS) $(LDLIBS) -o $@
 
-test: controller
-	python3 ../tests/integration.py ./controller
-
-test-failures: controller
-	python3 ../tests/failures.py ./controller
-
 strace: controller
 	strace -f -yy -s 128 -o lab1.log ./controller
 
@@ -22,4 +16,4 @@ sanitize:
 
 clean:
 	rm -f controller
-.PHONY: all test test-failures strace sanitize clean
+.PHONY: all strace sanitize clean

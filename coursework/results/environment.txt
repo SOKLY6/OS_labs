@@ -1,0 +1,8 @@
+macOS-26.6.2-arm64-arm-64bit
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: arm64-apple-darwin25.6.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+
+Release flags: -std=c++17 -O2 -g -Wall -Wextra -Wpedantic -Werror
+Arena: 1048576 bytes; seed: 19; 7 measured repetitions; 12 rounds; 4000 attempts/round

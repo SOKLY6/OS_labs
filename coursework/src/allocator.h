@@ -1,33 +1,25 @@
-#pragma once
-#include <cstddef>
-#include <array>
-#include <limits>
+#ifndef ALLOCATOR_H
+#define ALLOCATOR_H
 
-namespace course {
-enum class Algorithm { BestFit, PowerOfTwo };
-// Arena belongs to the caller; it must remain alive and max_align_t-aligned.
-// Like malloc/free: release accepts nullptr or an outstanding pointer from this arena.
-// Not thread-safe. No heap allocation inside allocate/release.
-class Allocator {
-public:
-    Allocator(void* memory, std::size_t bytes, Algorithm algorithm);
-    Allocator(const Allocator&) = delete;
-    Allocator& operator=(const Allocator&) = delete;
-    void* allocate(std::size_t bytes);
-    void release(void* pointer);
-    std::size_t capacity() const { return capacity_; }
-    std::size_t requested() const { return requested_; }
-    std::size_t occupied() const { return occupied_; }
-private:
-    struct alignas(std::max_align_t) Block {
-        std::size_t size, requested;
-        Block* next;
-    };
-    static constexpr std::size_t classes = std::numeric_limits<std::size_t>::digits;
-    unsigned char* memory_;
-    std::size_t capacity_, requested_ = 0, occupied_ = 0, cursor_ = 0;
-    Algorithm algorithm_;
-    Block* free_ = nullptr;
-    std::array<Block*, classes> bins_{};
-};
-}
+#include <stddef.h>
+#include <limits.h>
+
+typedef enum { BEST_FIT, POWER_OF_TWO } Algorithm;
+typedef struct Block Block;
+
+typedef struct {
+    unsigned char *memory;
+    size_t capacity, requested, occupied, cursor;
+    Algorithm algorithm;
+    Block *free_list;
+    Block *bins[sizeof(size_t) * CHAR_BIT];
+} Allocator;
+
+/* The caller owns the arena; its address must be aligned to max_align_t. */
+Allocator *createMemoryAllocator(void *memory, size_t size, Algorithm algorithm);
+void destroyMemoryAllocator(Allocator *allocator);
+void *alloc(Allocator *allocator, size_t size);
+/* Accepts NULL or a live pointer returned by this allocator. Not thread-safe. */
+void freeBlock(Allocator *allocator, void *pointer);
+
+#endif

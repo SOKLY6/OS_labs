@@ -1,5 +1,4 @@
 /build*/
 /src/benchmark
-/src/allocator_tests
 *.plist
 *.dSYM/

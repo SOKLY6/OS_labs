@@ -1,19 +1,14 @@
-#pragma once
-#include <cstddef>
-#include <cstdint>
-#include <string>
-#include <vector>
-namespace lab {
-// Incremental KMP: one bounded step leaves time for IPC and ping processing.
-class Search {
-    std::string text_, pattern_, result_;
-    std::vector<uint32_t> prefix_;
-    size_t build_ = 1, pos_ = 0, matched_ = 0, check_ = 0;
-    bool built_ = false, done_ = false, validated_ = false;
-public:
-    explicit Search(std::string body);
-    void step();
-    bool done() const { return done_; }
-    std::string result() const { return result_.empty() ? "-1" : result_; }
-};
-}
+#ifndef SEARCH_H
+#define SEARCH_H
+#include <stddef.h>
+#include <stdint.h>
+typedef struct {
+    char *text, *pattern, *result;
+    uint32_t *prefix;
+    size_t length, pattern_length, build, pos, matched, check, used, capacity;
+    int validated, built, done;
+} Search;
+Search *search_create(const char *body, const char **error);
+const char *search_step(Search *search);
+void search_destroy(Search *search);
+#endif

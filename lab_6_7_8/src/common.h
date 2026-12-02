@@ -1,43 +1,25 @@
-#pragma once
+#ifndef COMMON_H
+#define COMMON_H
+#define _POSIX_C_SOURCE 200809L
 #include <zmq.h>
-#include <chrono>
-#include <csignal>
-#include <memory>
-#include <optional>
-#include <stdexcept>
-#include <string>
-#include <vector>
-
-namespace lab {
-using Clock = std::chrono::steady_clock;
+#include <stddef.h>
+#include <signal.h>
+#define MAX_NODES 64
+#define MAX_TEXT 100000000
+#define PING_MS 1000
+#define EXEC_MS 30000
 extern volatile sig_atomic_t stopping;
-void signals();
-void log_error(const char* operation) noexcept;
-struct Context {
-    void* ptr;
-    Context();
-    ~Context();
-    Context(const Context&) = delete;
-};
-struct Socket {
-    void* ptr;
-    Socket(Context& ctx, int type);
-    ~Socket();
-    Socket(const Socket&) = delete;
-    void bind(const std::string& endpoint);
-    void connect(const std::string& endpoint);
-    void send(const std::string& data, int flags = 0);
-    std::optional<std::string> receive(int flags = ZMQ_DONTWAIT);
-};
-void poll_items(std::vector<zmq_pollitem_t>& items, long timeout);
-std::unique_ptr<Socket> request(Context& ctx, const std::vector<std::string>& route,
-                                const std::string& body);
-std::string payload(const std::vector<std::string>& route, const std::string& body);
-bool integer(const std::string& text, int& value);
-int worker(const std::string& endpoint);
-int controller(const std::string& executable);
-constexpr size_t max_text = 100000000;
-constexpr size_t max_pending = 64;
-constexpr int ping_ms = 1000;
-constexpr int exec_ms = 30000;
-}
+int setup_signals(void);
+long long now_ms(void);
+void *new_socket(void *context, int type);
+void close_socket(void *socket);
+int send_message(void *socket, const char *data, int flags);
+/* 1: received, 0: would block/interrupted, -1: error. Caller frees *data. */
+int receive_message(void *socket, char **data, int flags);
+int reply(void *socket, const char *identity, const char *data);
+void *request(void *context, const char *route, const char *body);
+char *join(const char *a, const char *b, const char *c);
+int parse_int(const char *text, int *value);
+int controller(const char *executable);
+int worker(const char *endpoint);
+#endif

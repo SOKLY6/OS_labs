@@ -285,26 +285,27 @@ int controller(const char *executable) {
     c.context = zmq_ctx_new();
     if (!c.context) { perror("zmq_ctx_new"); return 1; }
     strcpy(c.directory,"/tmp/oslab-XXXXXX");
-    if (!mkdtemp(c.directory)) { perror("mkdtemp"); *c.directory = '\0'; goto cleanup; }
-    fprintf(stderr,"controller pid=%ld variant=10\n",(long)getpid());
-    while (!stopping && (!c.eof || c.count)) {
-        pump(&c);
-        zmq_pollitem_t items[MAX_NODES+1];
-        int count = 0;
-        for (size_t i=0; i<c.count; ++i) items[count++] = (zmq_pollitem_t){c.pending[i].socket,0,ZMQ_POLLIN,0};
-        if (!c.eof) items[count++] = (zmq_pollitem_t){NULL,STDIN_FILENO,ZMQ_POLLIN,0};
-        if (zmq_poll(items,count,20) == -1 && errno != EINTR) { perror("zmq_poll"); goto cleanup; }
-        if (!c.eof) {
-            /* poll also detects EOF/HUP on a pipe. */
-            struct pollfd input = {STDIN_FILENO,POLLIN,0};
-            int ready = poll(&input,1,0);
-            if (ready == -1 && errno != EINTR) { perror("poll"); goto cleanup; }
-            if (ready > 0 && (input.revents & (POLLERR|POLLNVAL))) { fprintf(stderr,"Invalid stdin\n"); goto cleanup; }
-            if (ready > 0 && (input.revents & (POLLIN|POLLHUP)) && read_input(&c) == -1) goto cleanup;
+    do {
+        if (!mkdtemp(c.directory)) { perror("mkdtemp"); *c.directory = '\0'; break; }
+        fprintf(stderr,"controller pid=%ld variant=10\n",(long)getpid());
+        status = 0;
+        while (!stopping && (!c.eof || c.count)) {
+            pump(&c);
+            zmq_pollitem_t items[MAX_NODES+1];
+            int count = 0;
+            for (size_t i=0; i<c.count; ++i) items[count++] = (zmq_pollitem_t){c.pending[i].socket,0,ZMQ_POLLIN,0};
+            if (!c.eof) items[count++] = (zmq_pollitem_t){NULL,STDIN_FILENO,ZMQ_POLLIN,0};
+            if (zmq_poll(items,count,20) == -1 && errno != EINTR) { perror("zmq_poll"); status = 1; break; }
+            if (!c.eof) {
+                /* poll also detects EOF/HUP on a pipe. */
+                struct pollfd input = {STDIN_FILENO,POLLIN,0};
+                int ready = poll(&input,1,0);
+                if (ready == -1 && errno != EINTR) { perror("poll"); status = 1; break; }
+                if (ready > 0 && (input.revents & (POLLERR|POLLNVAL))) { fprintf(stderr,"Invalid stdin\n"); status = 1; break; }
+                if (ready > 0 && (input.revents & (POLLIN|POLLHUP)) && read_input(&c) == -1) { status = 1; break; }
+            }
         }
-    }
-    status = 0;
-cleanup:
+    } while (0);
     while (c.count) {
         Pending *p = &c.pending[c.count-1];
         if (p->group && --p->group->remaining == 0) free(p->group);

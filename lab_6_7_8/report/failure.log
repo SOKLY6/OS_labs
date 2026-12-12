@@ -1,0 +1,32 @@
+cc -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Werror main.c common.c controller.c worker.c search.c -lzmq -o controller
+> create 10 -1
+Ok: 27
+> create 20 10
+Ok: 32
+> create 30 20
+Ok: 35
+> create 40 -1
+Ok: 38
+> exec 30
+abracadabra
+abra
+Ok:30: 0;7
+> exec 40
+aaaa
+aa
+Ok:40: 0;1;2
+> pingall
+Ok: -1
+kill -9 32
+> pingall
+Ok: 20;30
+> exec 10
+abc
+b
+Ok:10: 1
+> exec 30
+abc
+b
+Error:30: Node is unavailable
+> remove 40
+Ok

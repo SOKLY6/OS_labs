@@ -1,0 +1,141 @@
+8
+N=1000000 threads=1 time=0.058232 s sorted=yes
+PID=15 TID=15 elements=1000000
+N=1000000 threads=2 time=0.030946 s sorted=yes
+PID=16 TID=16 elements=500000
+PID=16 TID=17 elements=500000
+N=1000000 threads=3 time=0.022638 s sorted=yes
+PID=18 TID=18 elements=333334
+PID=18 TID=19 elements=333333
+PID=18 TID=20 elements=333333
+N=1000000 threads=4 time=0.019835 s sorted=yes
+PID=21 TID=21 elements=250000
+PID=21 TID=22 elements=250000
+PID=21 TID=23 elements=250000
+PID=21 TID=24 elements=250000
+N=4000000 threads=1 time=0.248766 s sorted=yes
+PID=25 TID=25 elements=4000000
+N=4000000 threads=2 time=0.134197 s sorted=yes
+PID=26 TID=26 elements=2000000
+PID=26 TID=27 elements=2000000
+N=4000000 threads=3 time=0.099179 s sorted=yes
+PID=28 TID=28 elements=1333334
+PID=28 TID=29 elements=1333333
+PID=28 TID=30 elements=1333333
+N=4000000 threads=4 time=0.083048 s sorted=yes
+PID=31 TID=31 elements=1000000
+PID=31 TID=32 elements=1000000
+PID=31 TID=33 elements=1000000
+PID=31 TID=34 elements=1000000
+N=1000000 threads=1 time=0.060746 s sorted=yes
+PID=35 TID=35 elements=1000000
+N=1000000 threads=2 time=0.032743 s sorted=yes
+PID=36 TID=36 elements=500000
+PID=36 TID=37 elements=500000
+N=1000000 threads=3 time=0.023868 s sorted=yes
+PID=38 TID=38 elements=333334
+PID=38 TID=39 elements=333333
+PID=38 TID=40 elements=333333
+N=1000000 threads=4 time=0.021076 s sorted=yes
+PID=41 TID=41 elements=250000
+PID=41 TID=42 elements=250000
+PID=41 TID=43 elements=250000
+PID=41 TID=44 elements=250000
+N=4000000 threads=1 time=0.266582 s sorted=yes
+PID=45 TID=45 elements=4000000
+N=4000000 threads=2 time=0.135314 s sorted=yes
+PID=46 TID=46 elements=2000000
+PID=46 TID=47 elements=2000000
+N=4000000 threads=3 time=0.098800 s sorted=yes
+PID=48 TID=48 elements=1333334
+PID=48 TID=49 elements=1333333
+PID=48 TID=50 elements=1333333
+N=4000000 threads=4 time=0.103314 s sorted=yes
+PID=51 TID=51 elements=1000000
+PID=51 TID=52 elements=1000000
+PID=51 TID=53 elements=1000000
+PID=51 TID=54 elements=1000000
+N=1000000 threads=1 time=0.062013 s sorted=yes
+PID=55 TID=55 elements=1000000
+N=1000000 threads=2 time=0.032900 s sorted=yes
+PID=56 TID=56 elements=500000
+PID=56 TID=57 elements=500000
+N=1000000 threads=3 time=0.023632 s sorted=yes
+PID=58 TID=58 elements=333334
+PID=58 TID=59 elements=333333
+PID=58 TID=60 elements=333333
+N=1000000 threads=4 time=0.020545 s sorted=yes
+PID=61 TID=61 elements=250000
+PID=61 TID=62 elements=250000
+PID=61 TID=63 elements=250000
+PID=61 TID=64 elements=250000
+N=4000000 threads=1 time=0.265592 s sorted=yes
+PID=65 TID=65 elements=4000000
+N=4000000 threads=2 time=0.136716 s sorted=yes
+PID=66 TID=66 elements=2000000
+PID=66 TID=67 elements=2000000
+N=4000000 threads=3 time=0.100131 s sorted=yes
+PID=68 TID=68 elements=1333334
+PID=68 TID=69 elements=1333333
+PID=68 TID=70 elements=1333333
+N=4000000 threads=4 time=0.086938 s sorted=yes
+PID=71 TID=71 elements=1000000
+PID=71 TID=72 elements=1000000
+PID=71 TID=73 elements=1000000
+PID=71 TID=74 elements=1000000
+N=1000000 threads=1 time=0.060632 s sorted=yes
+PID=75 TID=75 elements=1000000
+N=1000000 threads=2 time=0.032106 s sorted=yes
+PID=76 TID=76 elements=500000
+PID=76 TID=77 elements=500000
+N=1000000 threads=3 time=0.026629 s sorted=yes
+PID=78 TID=78 elements=333334
+PID=78 TID=79 elements=333333
+PID=78 TID=80 elements=333333
+N=1000000 threads=4 time=0.028670 s sorted=yes
+PID=81 TID=81 elements=250000
+PID=81 TID=82 elements=250000
+PID=81 TID=83 elements=250000
+PID=81 TID=84 elements=250000
+N=4000000 threads=1 time=0.327697 s sorted=yes
+PID=85 TID=85 elements=4000000
+N=4000000 threads=2 time=0.134669 s sorted=yes
+PID=86 TID=86 elements=2000000
+PID=86 TID=87 elements=2000000
+N=4000000 threads=3 time=0.097780 s sorted=yes
+PID=88 TID=88 elements=1333334
+PID=88 TID=89 elements=1333333
+PID=88 TID=90 elements=1333333
+N=4000000 threads=4 time=0.082050 s sorted=yes
+PID=91 TID=91 elements=1000000
+PID=91 TID=92 elements=1000000
+PID=91 TID=93 elements=1000000
+PID=91 TID=94 elements=1000000
+N=1000000 threads=1 time=0.056827 s sorted=yes
+PID=95 TID=95 elements=1000000
+N=1000000 threads=2 time=0.031113 s sorted=yes
+PID=96 TID=96 elements=500000
+PID=96 TID=97 elements=500000
+N=1000000 threads=3 time=0.022832 s sorted=yes
+PID=98 TID=98 elements=333334
+PID=98 TID=99 elements=333333
+PID=98 TID=100 elements=333333
+N=1000000 threads=4 time=0.019618 s sorted=yes
+PID=101 TID=101 elements=250000
+PID=101 TID=102 elements=250000
+PID=101 TID=103 elements=250000
+PID=101 TID=104 elements=250000
+N=4000000 threads=1 time=0.269913 s sorted=yes
+PID=105 TID=105 elements=4000000
+N=4000000 threads=2 time=0.132839 s sorted=yes
+PID=106 TID=106 elements=2000000
+PID=106 TID=107 elements=2000000
+N=4000000 threads=3 time=0.097577 s sorted=yes
+PID=108 TID=108 elements=1333334
+PID=108 TID=109 elements=1333333
+PID=108 TID=110 elements=1333333
+N=4000000 threads=4 time=0.081587 s sorted=yes
+PID=111 TID=111 elements=1000000
+PID=111 TID=112 elements=1000000
+PID=111 TID=113 elements=1000000
+PID=111 TID=114 elements=1000000

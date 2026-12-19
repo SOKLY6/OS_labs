@@ -85,7 +85,7 @@ cleanup:
 
 int main(void) {
     const char *names[] = {"fixed64", "mixed", "boundary"};
-    size_t sizes[COUNT], order[COUNT];
+    static size_t sizes[COUNT], order[COUNT];
     printf("scenario,algorithm,repeat,attempts,successes,alloc_ns_per_attempt,"
            "free_ns_per_success,utilization,block_efficiency\n");
     for (int scenario = 0; scenario < 3; ++scenario) {

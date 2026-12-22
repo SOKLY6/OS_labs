@@ -15,11 +15,9 @@ typedef struct {
     Block *bins[sizeof(size_t) * CHAR_BIT];
 } Allocator;
 
-/* The caller owns the arena; its address must be aligned to max_align_t. */
 Allocator *createMemoryAllocator(void *memory, size_t size, Algorithm algorithm);
 void destroyMemoryAllocator(Allocator *allocator);
 void *alloc(Allocator *allocator, size_t size);
-/* Accepts NULL or a live pointer returned by this allocator. Not thread-safe. */
 void freeBlock(Allocator *allocator, void *pointer);
 
 #endif

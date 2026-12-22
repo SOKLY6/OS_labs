@@ -35,7 +35,6 @@ void destroyMemoryAllocator(Allocator *allocator) {
 void *alloc(Allocator *allocator, size_t size) {
     if (!size || size > allocator->capacity - sizeof(Block)) return NULL;
     const size_t alignment = _Alignof(max_align_t);
-    /* The capacity check prevents overflow during rounding. */
     size_t needed = sizeof(Block) + (size + alignment - 1) / alignment * alignment;
     Block *block;
 

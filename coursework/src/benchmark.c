@@ -27,29 +27,21 @@ static double elapsed(struct timespec start, struct timespec end) {
     return (double)(end.tv_sec - start.tv_sec) * 1e9 + end.tv_nsec - start.tv_nsec;
 }
 
-static int measure(Algorithm algorithm, const size_t *sizes,
-                   const size_t *order, Result *result) {
-    int status = 1;
-    void *memory = mmap(NULL, ARENA_SIZE, PROT_READ | PROT_WRITE,
-                        MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-    if (memory == MAP_FAILED) {
-        perror("mmap");
-        return 1;
-    }
-    memset(memory, 0, ARENA_SIZE); /* Touch pages before timing. */
-    Allocator *allocator = createMemoryAllocator(memory, ARENA_SIZE, algorithm);
-    void **pointers = malloc(COUNT * sizeof(void *));
-    void **released = malloc(COUNT * sizeof(void *));
-    if (!allocator || !pointers || !released) {
-        fprintf(stderr, "Cannot allocate experiment buffers\n");
-        goto cleanup;
-    }
+static int read_clock(struct timespec *now) {
+    if (clock_gettime(CLOCK_MONOTONIC, now) == 0) return 0;
+    perror("clock_gettime");
+    return 1;
+}
+
+static int measure_rounds(Allocator *allocator, const size_t *sizes,
+                          const size_t *order, void **pointers,
+                          void **released, Result *result) {
     *result = (Result){0};
     for (int round = 0; round < ROUNDS; ++round) {
         struct timespec start, end;
-        if (clock_gettime(CLOCK_MONOTONIC, &start) == -1) goto clock_error;
+        if (read_clock(&start)) return 1;
         for (size_t i = 0; i < COUNT; ++i) pointers[i] = alloc(allocator, sizes[i]);
-        if (clock_gettime(CLOCK_MONOTONIC, &end) == -1) goto clock_error;
+        if (read_clock(&end)) return 1;
         result->alloc_ns += elapsed(start, end);
         result->attempts += COUNT;
         result->utilization += (double)allocator->requested / allocator->capacity;
@@ -59,20 +51,36 @@ static int measure(Algorithm algorithm, const size_t *sizes,
         for (size_t i = 0; i < COUNT; ++i)
             if (pointers[order[i]]) released[count++] = pointers[order[i]];
         result->successes += count;
-        if (clock_gettime(CLOCK_MONOTONIC, &start) == -1) goto clock_error;
+        if (read_clock(&start)) return 1;
         for (size_t i = 0; i < count; ++i) freeBlock(allocator, released[i]);
-        if (clock_gettime(CLOCK_MONOTONIC, &end) == -1) goto clock_error;
+        if (read_clock(&end)) return 1;
         result->free_ns += elapsed(start, end);
     }
     result->alloc_ns /= result->attempts;
     result->free_ns = result->successes ? result->free_ns / result->successes : 0;
     result->utilization /= ROUNDS;
     result->efficiency /= ROUNDS;
-    status = 0;
-    goto cleanup;
-clock_error:
-    perror("clock_gettime");
-cleanup:
+    return 0;
+}
+
+static int measure(Algorithm algorithm, const size_t *sizes,
+                   const size_t *order, Result *result) {
+    int status = 1;
+    void *memory = mmap(NULL, ARENA_SIZE, PROT_READ | PROT_WRITE,
+                        MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    if (memory == MAP_FAILED) {
+        perror("mmap");
+        return 1;
+    }
+    memset(memory, 0, ARENA_SIZE);
+    Allocator *allocator = createMemoryAllocator(memory, ARENA_SIZE, algorithm);
+    void **pointers = malloc(COUNT * sizeof(void *));
+    void **released = malloc(COUNT * sizeof(void *));
+    if (!allocator || !pointers || !released) {
+        fprintf(stderr, "Cannot allocate experiment buffers\n");
+    } else {
+        status = measure_rounds(allocator, sizes, order, pointers, released, result);
+    }
     free(released);
     free(pointers);
     destroyMemoryAllocator(allocator);
@@ -103,7 +111,6 @@ int main(void) {
             order[i] = order[j];
             order[j] = temporary;
         }
-        /* Repeat -1 is warm-up; alternate the algorithms' execution order. */
         for (int repeat = -1; repeat < 7; ++repeat) {
             for (int k = 0; k < 2; ++k) {
                 Algorithm algorithm = (k + repeat + 1) % 2 ? POWER_OF_TWO : BEST_FIT;
